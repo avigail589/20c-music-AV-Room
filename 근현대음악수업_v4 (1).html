@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>현대음악 박물관 — 20세기 서양음악의 혁명</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+:root {
+  --bg:      #080810;
+  --bg2:     #0e0e1a;
+  --bg3:     #141420;
+  --border:  #1e1e30;
+  --border2: #2a2a40;
+  --muted:   #3c3c58;
+  --dim:     #6060808;
+  --soft:    #8888aa;
+  --pale:    #b0b0cc;
+  --snow:    #dcdcf0;
+  --white:   #f0f0fa;
+  --gold:    #e8a020;
+  --gold2:   #f5c050;
+  --teal:    #18c8a8;
+  --rose:    #e05070;
+  --violet:  #9060e0;
+  --sky:     #4090d8;
+  --sage:    #50a870;
+  --sage2:   #68c888;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--pale);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* noise texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9998;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ── NAV ── */
+#main-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  background: rgba(8,8,16,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 7rem 2.5rem 5rem;
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-watermark {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(10rem, 25vw, 28rem);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232,160,32,0.05);
+  user-select: none; pointer-events: none;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.hero-grid-lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(30,30,48,0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30,30,48,0.4) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(232,160,32,0.3);
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1.5rem;
+  width: fit-content;
+}
+
+.hero-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.3rem;
+}
+.hero-title-accent {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(1.8rem, 5vw, 5rem);
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  display: block;
+}
+
+.hero-desc {
+  font-size: 1rem; color: var(--soft); max-width: 560px;
+  line-height: 1.9; margin-bottom: 3rem;
+}
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-bottom: 3rem;
+  border-top: 1px solid var(--border); padding-top: 2rem;
+}
+.hero-stat-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 2.2rem; font-weight: 500;
+  color: var(--white); line-height: 1;
+}
+.hero-stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem; color: var(--soft); letter-spacing: 0.15em;
+  text-transform: uppercase; margin-top: 0.3rem;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--gold); color: #080810;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+  padding: 0.85rem 1.8rem; text-decoration: none;
+  cursor: pointer; border: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--gold2); transform: translateX(3px); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: transparent; color: var(--pale);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.1em;
+  padding: 0.85rem 1.8rem; text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── SECTIONS ── */
+.page-section {
+  max-width: 1280px; margin: 0 auto;
+  padding: 6rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-eyebrow {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.8rem;
+}
+.section-eyebrow::before {
+  content: ''; width: 36px; height: 1px; background: var(--gold);
+}
+
+.section-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  font-weight: 700; color: var(--white);
+  line-height: 1.2; margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: 1rem; color: var(--soft);
+  max-width: 640px; line-height: 1.9;
+  margin-bottom: 3.5rem;
+}
+
+/* ── CONTEXT SECTION ── */
+.context-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  background: var(--border); border: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+.context-cell {
+  background: var(--bg2); padding: 2.5rem;
+  transition: background 0.2s;
+}
+.context-cell:hover { background: var(--bg3); }
+.context-cell-icon {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(232,160,32,0.1);
+  border: 1px solid rgba(232,160,32,0.2);
+  margin-bottom: 1.2rem; color: var(--gold);
+}
+.context-cell-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; color: var(--muted); letter-spacing: 0.2em;
+  text-transform: uppercase; margin-bottom: 0.6rem;
+}
+.context-cell-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.2rem; font-weight: 600; color: var(--snow);
+  margin-bottom: 0.7rem;
+}
+.context-cell-body { font-size: 0.9rem; color: var(--soft); line-height: 1.8; }
+
+/* ── TIMELINE ── */
+.timeline-wrap { position: relative; padding-left: 3rem; }
+.timeline-wrap::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold) 0%, rgba(232,160,32,0.15) 100%);
+}
+.tl-item { position: relative; padding-bottom: 2.5rem; }
+.tl-dot {
+  position: absolute; left: -3rem; top: 4px;
+  transform: translateX(-5px);
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--gold); border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px rgba(232,160,32,0.2);
+}
+.tl-year {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem; color: var(--gold);
+  letter-spacing: 0.15em; margin-bottom: 0.3rem;
+}
+.tl-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.05rem; font-weight: 600; color: var(--snow);
+  margin-bottom: 0.3rem;
+}
+.tl-body { font-size: 0.88rem; color: var(--soft); line-height: 1.7; }
+
+/* ── MOVEMENT CARDS ── */
+.movements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 1px; background: var(--border);
+}
+
+.mv-card {
+  background: var(--bg2);
+  display: flex; flex-direction: column;
+  border-top: 3px solid transparent;
+  transition: background 0.25s, border-color 0.25s;
+  position: relative; overflow: hidden;
+}
+.mv-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  opacity: 0; transition: opacity 0.25s;
+}
+.mv-card:hover { background: var(--bg3); }
+.mv-card:hover::before { opacity: 1; }
+
+.mv-card[data-color="teal"] { --card-accent: var(--teal); }
+.mv-card[data-color="rose"] { --card-accent: var(--rose); }
+.mv-card[data-color="gold"] { --card-accent: var(--gold); }
+.mv-card[data-color="violet"] { --card-accent: var(--violet); }
+.mv-card[data-color="sky"] { --card-accent: var(--sky); }
+.mv-card[data-color="sage"] { --card-accent: var(--sage2); }
+
+.mv-card::before { background: var(--card-accent); }
+
+.mv-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 2rem 0; margin-bottom: 1rem;
+}
+.mv-card-era {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--card-accent);
+  border: 1px solid var(--card-accent);
+  padding: 0.2rem 0.6rem; opacity: 0.8;
+}
+.mv-card-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem; color: var(--muted);
+}
+
+.mv-card-body { padding: 0 2rem 1.5rem; flex: 1; }
+
+.mv-card-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--white);
+  margin-bottom: 0.2rem; line-height: 1.2;
+}
+.mv-card-work {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem; color: var(--card-accent);
+  margin-bottom: 1rem; letter-spacing: 0.05em;
+}
+.mv-card-desc {
+  font-size: 0.88rem; color: var(--soft); line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+
+.mv-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+.mv-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.1em;
+  padding: 0.25rem 0.6rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border2);
+  color: var(--soft);
+}
+
+.mv-yt-wrap {
+  position: relative; padding-bottom: 56.25%;
+  background: #000; overflow: hidden;
+  border-top: 1px solid var(--border);
+}
+.mv-yt-wrap iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+.mv-yt-placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: var(--bg);
+  cursor: pointer; gap: 1rem;
+  transition: background 0.2s;
+}
+.mv-yt-placeholder:hover { background: var(--bg3); }
+.mv-yt-play {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(232,160,32,0.15);
+  border: 2px solid rgba(232,160,32,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  transition: background 0.2s, transform 0.2s;
+}
+.mv-yt-placeholder:hover .mv-yt-play {
+  background: rgba(232,160,32,0.25); transform: scale(1.05);
+}
+.mv-yt-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem; color: var(--soft);
+  letter-spacing: 0.12em; text-align: center; line-height: 1.6;
+}
+
+/* ── MUSICAL IDIOMS ── */
+.idiom-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+.idiom-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 2.5rem;
+  transition: border-color 0.2s;
+}
+.idiom-card:hover { border-color: var(--border2); }
+
+.idiom-card-icon {
+  width: 44px; height: 44px;
+  background: rgba(232,160,32,0.08);
+  border: 1px solid rgba(232,160,32,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); margin-bottom: 1.5rem;
+}
+.idiom-card-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.35rem; font-weight: 600; color: var(--white);
+  margin-bottom: 0.8rem;
+}
+.idiom-card-body { font-size: 0.88rem; color: var(--soft); line-height: 1.9; }
+.idiom-card-body strong { color: var(--snow); font-weight: 500; }
+.idiom-card-body em { color: var(--gold); font-style: normal; }
+
+/* 12-tone row visual */
+.tone-row-wrap { margin-top: 1.5rem; }
+.tone-row-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; color: var(--muted);
+  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.tone-row {
+  display: flex; gap: 2px;
+}
+.tone-cell {
+  flex: 1; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--soft); cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.tone-cell:hover, .tone-cell.active {
+  background: rgba(232,160,32,0.15);
+  border-color: var(--gold); color: var(--gold2);
+}
+
+/* prepared piano */
+.piano-visual {
+  margin-top: 1.5rem; display: flex;
+  gap: 1px; align-items: flex-end;
+}
+.p-key {
+  flex: 1; cursor: pointer; position: relative;
+  transition: transform 0.08s, filter 0.08s;
+}
+.p-key.white {
+  height: 80px; background: #dde; border: 1px solid #99a;
+  border-radius: 0 0 3px 3px;
+}
+.p-key.black {
+  height: 52px; background: #1a1a2e; border: 1px solid #333;
+  border-radius: 0 0 2px 2px; margin: 0 -5px; z-index: 2;
+}
+.p-key.prepared { background: repeating-linear-gradient(45deg,#dde,#dde 4px,#e8a02040 4px,#e8a02040 8px) !important; }
+.p-key:active { transform: scaleY(0.96); }
+.p-key .prep-badge {
+  position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  font-size: 7px; color: var(--gold); font-weight: bold; white-space: nowrap;
+}
+
+/* ── DISCUSSION ── */
+.discussion-layout { display: grid; grid-template-columns: 1fr 360px; gap: 2rem; }
+
+.discussion-feed { display: flex; flex-direction: column; gap: 1rem; }
+
+.opinion-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 1.4rem 1.6rem;
+  border-left: 3px solid transparent;
+  transition: border-left-color 0.2s;
+}
+.opinion-card:hover { border-left-color: var(--gold); }
+.opinion-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.6rem;
+}
+.opinion-name {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem; color: var(--gold); letter-spacing: 0.08em;
+}
+.opinion-time {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; color: var(--muted);
+}
+.opinion-text { font-size: 0.88rem; color: var(--soft); line-height: 1.8; }
+
+.discussion-form-panel {
+  background: var(--bg2); border: 1px solid var(--border);
+  padding: 2rem; height: fit-content; position: sticky; top: 72px;
+}
+.form-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.1rem; font-weight: 600; color: var(--white);
+  margin-bottom: 1.2rem;
+}
+.form-field { margin-bottom: 1rem; }
+.form-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem; color: var(--muted); letter-spacing: 0.15em;
+  text-transform: uppercase; margin-bottom: 0.4rem; display: block;
+}
+.form-input, .form-textarea {
+  width: 100%; background: var(--bg3);
+  border: 1px solid var(--border2); color: var(--pale);
+  font-family: 'Noto Sans KR', sans-serif; font-size: 0.85rem;
+  padding: 0.7rem 0.9rem; outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-prompts {
+  background: var(--bg3); border: 1px solid var(--border);
+  padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+}
+.form-prompts-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; color: var(--gold); letter-spacing: 0.15em;
+  text-transform: uppercase; margin-bottom: 0.6rem;
+}
+.form-prompts ul { list-style: none; }
+.form-prompts li {
+  font-size: 0.78rem; color: var(--soft); line-height: 1.7;
+  padding-left: 1em; position: relative;
+}
+.form-prompts li::before { content: '→'; position: absolute; left: 0; color: var(--gold); }
+
+/* ── LAB ── */
+.lab-wrapper {
+  background: var(--bg2); border: 1px solid var(--border);
+  overflow: hidden;
+}
+.lab-header {
+  background: var(--bg3); padding: 2rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.lab-header-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: rgba(24,200,168,0.1);
+  border: 1px solid rgba(24,200,168,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal);
+}
+.lab-header-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--white);
+  margin-bottom: 0.2rem;
+}
+.lab-header-sub { font-size: 0.83rem; color: var(--soft); }
+
+.lab-body { padding: 2.5rem; }
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+.lab-panel {
+  background: var(--bg3); border: 1px solid var(--border);
+  padding: 1.8rem;
+}
+.lab-panel-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+
+/* VU meter */
+.vu-meter {
+  display: flex; align-items: flex-end; gap: 2px;
+  height: 48px; margin-bottom: 1.2rem;
+}
+.vu-bar {
+  flex: 1; background: var(--border2); border-radius: 1px;
+  transition: height 0.06s ease-out;
+  min-height: 2px;
+}
+
+/* Waveform canvas */
+#waveform-canvas {
+  width: 100%; height: 72px;
+  background: var(--bg); display: block;
+  border: 1px solid var(--border); margin-bottom: 1rem;
+}
+
+.status-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.1em;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border2); color: var(--soft);
+  margin-bottom: 1.2rem;
+}
+.status-badge.recording { border-color: var(--rose); color: var(--rose); }
+.status-badge.ready    { border-color: var(--teal); color: var(--teal); }
+.status-badge.playing  { border-color: var(--sky);  color: var(--sky);  }
+
+.pulse-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+.countdown-ring {
+  width: 80px; height: 80px; margin: 0 auto 1rem;
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.countdown-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.countdown-ring circle {
+  fill: none; stroke-width: 3;
+  stroke-dasharray: 220; stroke-dashoffset: 220;
+  stroke: var(--rose);
+  transition: stroke-dashoffset 1s linear;
+}
+.countdown-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.8rem; font-weight: 500; color: var(--white);
+  position: relative; z-index: 1;
+}
+
+.effect-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; }
+.effect-btn {
+  background: var(--bg); border: 1px solid var(--border2);
+  color: var(--pale);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.08em;
+  padding: 0.75rem 0.5rem; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  transition: all 0.18s;
+}
+.effect-btn:hover:not(:disabled) {
+  border-color: var(--teal); color: var(--teal);
+  background: rgba(24,200,168,0.06);
+}
+.effect-btn.active { border-color: var(--teal); color: var(--teal); background: rgba(24,200,168,0.1); }
+.effect-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.effect-btn-icon { color: var(--teal); }
+
+.play-btns { display: flex; gap: 0.5rem; }
+
+.lab-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: var(--bg); border: 1px solid var(--border2);
+  color: var(--pale);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.08em;
+  padding: 0.75rem; cursor: pointer;
+  transition: all 0.18s;
+}
+.lab-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.lab-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.lab-btn.record-btn { border-color: var(--rose); color: var(--rose); }
+.lab-btn.record-btn:hover { background: rgba(224,80,112,0.08); }
+.lab-btn.record-btn.active { background: rgba(224,80,112,0.15); }
+
+.effect-info {
+  background: var(--bg); border: 1px solid var(--border);
+  padding: 1rem 1.2rem; margin-top: 1rem;
+}
+.effect-info-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; color: var(--teal); letter-spacing: 0.15em;
+  text-transform: uppercase; margin-bottom: 0.4rem;
+}
+.effect-info-text { font-size: 0.8rem; color: var(--soft); line-height: 1.7; }
+
+.principle-box {
+  background: rgba(24,200,168,0.04);
+  border: 1px solid rgba(24,200,168,0.15);
+  padding: 1.5rem; margin-top: 2rem;
+}
+.principle-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1rem; font-weight: 600; color: var(--teal);
+  margin-bottom: 0.6rem;
+}
+.principle-text { font-size: 0.83rem; color: var(--soft); line-height: 1.9; }
+
+/* ── SCORE VIZ ── */
+.score-canvas-wrap {
+  background: var(--bg); border: 1px solid var(--border);
+  padding: 1rem; margin-top: 0.8rem;
+}
+#score-canvas { width: 100%; height: 60px; display: block; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 3rem 2.5rem;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1280px; margin: 0 auto;
+}
+.footer-logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em;
+}
+.footer-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem; color: var(--muted); letter-spacing: 0.08em;
+}
+
+/* ── ANIMATIONS ── */
+.fade-up {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* responsive */
+@media (max-width: 900px) {
+  .context-grid { grid-template-columns: 1fr; }
+  .movements-grid { grid-template-columns: 1fr; }
+  .idiom-layout { grid-template-columns: 1fr; }
+  .discussion-layout { grid-template-columns: 1fr; }
+  .lab-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ NAV ════════ -->
+<nav id="main-nav">
+  <div class="nav-logo">&#9650; 현대음악 박물관</div>
+  <div class="nav-links">
+    <a href="#intro">시대적 배경</a>
+    <a href="#movements">음악 사조</a>
+    <a href="#idioms">음악 기법</a>
+    <a href="#discussion">토론</a>
+    <a href="#lab">실험실</a>
+  </div>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section id="hero-section">
+  <div id="hero">
+    <div class="hero-watermark" aria-hidden="true">소리</div>
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+
+    <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;width:100%;">
+      <div class="hero-badge">
+        <i data-lucide="landmark" style="width:12px;height:12px;"></i>
+        20세기 서양음악사
+      </div>
+
+      <h1 class="hero-title">혁명의<br/>시대,</h1>
+      <span class="hero-title-accent">새로운 소리의 탄생</span>
+
+      <p class="hero-desc">
+        두 차례의 세계대전, 텔레비전·컴퓨터·인터넷의 등장.
+        20세기는 모든 것이 뒤흔들린 시대였습니다.
+        음악도 예외가 아니었습니다. 조성은 해체되고, 침묵이 음악이 되고,
+        녹음기가 악기가 되었습니다. 그 충격적인 여정을 따라가 봅시다.
+      </p>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">주요 음악 사조</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" style="color:var(--gold);">12</div>
+          <div class="hero-stat-label">음 기법 (12음 기법)</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" style="color:var(--teal);">4:33</div>
+          <div class="hero-stat-label">케이지의 침묵</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" style="color:var(--rose);">∞</div>
+          <div class="hero-stat-label">음악의 정의</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="#movements" class="btn-primary">
+          <i data-lucide="play-circle" style="width:15px;height:15px;"></i>
+          음악 사조 탐험하기
+        </a>
+        <a href="#lab" class="btn-outline">
+          <i data-lucide="mic" style="width:15px;height:15px;"></i>
+          구체음악 실험실
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 01. 시대적 배경 ════════ -->
+<section id="intro">
+  <div class="page-section">
+    <div class="section-eyebrow">01 — 시대적 배경</div>
+    <h2 class="section-title">모든 것이 변했다</h2>
+    <p class="section-subtitle">
+      20세기는 두 차례의 세계대전과 과학기술의 급속한 발달로 정치·경제·사회·문화 전 분야에서 극심한 변화가 일어난 시기입니다.
+      음악도 이 거대한 흐름 속에서 완전히 새로운 언어를 찾아야 했습니다.
+    </p>
+
+    <div class="context-grid fade-up">
+      <div class="context-cell">
+        <div class="context-cell-icon"><i data-lucide="globe-2" style="width:18px;height:18px;"></i></div>
+        <div class="context-cell-num">배경 01</div>
+        <div class="context-cell-title">두 차례의 세계대전</div>
+        <div class="context-cell-body">
+          제1차 세계대전(1914~1918)과 제2차 세계대전(1939~1945)은 유럽의 문화적 토대를 뿌리째 흔들었습니다.
+          이전 시대의 낭만적인 음악 언어로는 이 참혹한 현실을 표현할 수 없었습니다.
+          음악가들은 더 직접적이고 날카로운 새로운 표현 방식을 모색하기 시작했습니다.
+        </div>
+      </div>
+      <div class="context-cell">
+        <div class="context-cell-icon"><i data-lucide="tv-2" style="width:18px;height:18px;"></i></div>
+        <div class="context-cell-num">배경 02</div>
+        <div class="context-cell-title">기술 혁명: 텔레비전·컴퓨터·인터넷</div>
+        <div class="context-cell-body">
+          텔레비전과 컴퓨터, 인터넷의 등장은 여론 형성에 크게 기여하였을 뿐만 아니라
+          음악의 보급에도 큰 영향을 미쳤습니다. 녹음 기술의 발전은 음악의 정의 자체를 바꾸어,
+          전자음과 녹음된 일상의 소리도 음악 재료가 되는 시대를 열었습니다.
+        </div>
+      </div>
+      <div class="context-cell">
+        <div class="context-cell-icon"><i data-lucide="waves" style="width:18px;height:18px;"></i></div>
+        <div class="context-cell-num">배경 03</div>
+        <div class="context-cell-title">조성 체계의 붕괴</div>
+        <div class="context-cell-body">
+          수백 년을 지배하던 조성(Tonality) 체계가 흔들리기 시작했습니다.
+          바흐·모차르트·베토벤으로 이어진 도-미-솔의 화음 체계 대신,
+          드뷔시는 모호한 조성을, 쇤베르크는 아예 조성이 없는 '무조 음악'을 추구했습니다.
+          음악의 문법 자체가 다시 쓰이는 순간이었습니다.
+        </div>
+      </div>
+      <div class="context-cell">
+        <div class="context-cell-icon"><i data-lucide="zap" style="width:18px;height:18px;"></i></div>
+        <div class="context-cell-num">배경 04</div>
+        <div class="context-cell-title">미국의 부상과 다문화주의</div>
+        <div class="context-cell-body">
+          20세기 중반 이후 미국이 음악 문화의 새로운 중심지로 부상했습니다.
+          재즈와 대중음악, 다양한 문화권의 음악이 서로 뒤섞이며
+          '예술음악'과 '대중음악'의 경계도 희미해져 갔습니다.
+          음악의 지도가 완전히 새롭게 그려지는 시대였습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="fade-up" style="margin-top:4rem;">
+      <h3 style="font-family:'Noto Serif KR',serif;font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:2rem;">20세기 음악사 흐름</h3>
+      <div class="timeline-wrap">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1890년대 ~ 1920년대</div>
+          <div class="tl-title">인상주의 & 표현주의의 등장</div>
+          <div class="tl-body">드뷔시가 몽환적인 인상주의 음악을 선보이고, 쇤베르크는 심리의 극한을 표현하는 표현주의로 나아갑니다.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1913년</div>
+          <div class="tl-title">스트라빈스키 『봄의 제전』 초연</div>
+          <div class="tl-body">파리 초연에서 폭동이 일어날 정도로 충격적인 불규칙 리듬과 불협화음. 원시주의의 탄생입니다.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1920년대</div>
+          <div class="tl-title">12음 기법 확립</div>
+          <div class="tl-body">쇤베르크가 12개의 음을 모두 동등하게 사용하는 혁명적인 작곡 기법을 체계화합니다.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1940년대 ~ 1950년대</div>
+          <div class="tl-title">구체 음악과 전자 음악의 탄생</div>
+          <div class="tl-body">피에르 셰페르가 녹음된 실제 소리를 재료로 사용하는 '구체 음악'을 창시. 슈토크하우젠은 순수 전자음으로 음악을 만들었습니다.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1952년</div>
+          <div class="tl-title">존 케이지 『4분 33초』</div>
+          <div class="tl-body">연주자가 4분 33초 동안 아무 연주도 하지 않는 곡. 청중의 기침 소리, 의자 소리가 음악이 되는 우연 음악의 혁명입니다.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1960년대~</div>
+          <div class="tl-title">미니멀리즘의 등장</div>
+          <div class="tl-body">스티브 라이히와 필립 글래스를 중심으로, 단순한 패턴의 반복과 점진적 변화를 통해 명상적이고 최면적인 음악 세계를 구축했습니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 02. 음악 사조 ════════ -->
+<section id="movements" style="border-bottom:1px solid var(--border);">
+  <div class="page-section" style="border-bottom:none;">
+    <div class="section-eyebrow">02 — 음악 사조</div>
+    <h2 class="section-title">다섯 가지 혁명</h2>
+    <p class="section-subtitle">
+      20세기 음악은 하나의 흐름이 아닌 여러 갈래의 혁명이었습니다.
+      각 사조가 '음악이란 무엇인가'라는 질문에 전혀 다른 답을 제시했습니다.
+    </p>
+  </div>
+
+  <div class="movements-grid">
+
+    <!-- 인상주의 -->
+    <div class="mv-card" data-color="teal">
+      <div class="mv-card-header">
+        <span class="mv-card-era">인상주의</span>
+        <span class="mv-card-num">01</span>
+      </div>
+      <div class="mv-card-body">
+        <div class="mv-card-title">인상주의</div>
+        <div class="mv-card-work">드뷔시 — 『목신의 오후에의 전주곡』 (1894)</div>
+        <div class="mv-card-desc">
+          인상주의 음악의 대표곡으로, <strong style="color:var(--snow);">모호한 조성</strong>과 자유로운 리듬, 신선한 음색을 통해
+          한 편의 그림을 보는 듯한 <strong style="color:var(--snow);">몽환적인 느낌</strong>을 담고 있습니다.
+          클로드 드뷔시는 전통적인 화성 진행에서 벗어나, 분위기와 감각을 음악으로 그려냈습니다.
+          마치 인상파 화가들이 빛의 순간을 캔버스에 포착하듯, 소리로 인상을 포착했습니다.
+        </div>
+        <div class="mv-card-tags">
+          <span class="mv-tag">모호한 조성</span>
+          <span class="mv-tag">몽환적 음색</span>
+          <span class="mv-tag">자유로운 리듬</span>
+          <span class="mv-tag">분위기 묘사</span>
+        </div>
+      </div>
+      <div class="mv-yt-wrap">
+        <div class="mv-yt-placeholder" onclick="loadYT(this, 'Y9I9hjHJVPM')">
+          <div class="mv-yt-play"><i data-lucide="play" style="width:22px;height:22px;margin-left:3px;"></i></div>
+          <div class="mv-yt-label">드뷔시 — 목신의 오후에의 전주곡<br><span style="color:var(--muted);font-size:0.55rem;">클릭하여 유튜브 영상 재생</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 표현주의 -->
+    <div class="mv-card" data-color="rose">
+      <div class="mv-card-header">
+        <span class="mv-card-era">표현주의</span>
+        <span class="mv-card-num">02</span>
+      </div>
+      <div class="mv-card-body">
+        <div class="mv-card-title">표현주의</div>
+        <div class="mv-card-work">쇤베르크 — 『달에 홀린 피에로』 (1912)</div>
+        <div class="mv-card-desc">
+          대표적인 <strong style="color:var(--snow);">무조 음악</strong>으로, 불협화음이 계속되며
+          <strong style="color:var(--snow);">Sprechstimme(말하는 선율)</strong>이라는 새로운 성악 기법을 사용하였습니다.
+          Sprechstimme는 노래와 말하기의 중간으로, 악보에 음정을 표기하되
+          실제로는 자연스럽게 말하듯 음정을 미끄러지게 표현합니다.
+          인간 내면의 불안과 공포를 날것 그대로 드러냅니다.
+        </div>
+        <div class="mv-card-tags">
+          <span class="mv-tag">무조 음악</span>
+          <span class="mv-tag">Sprechstimme</span>
+          <span class="mv-tag">불협화음</span>
+          <span class="mv-tag">내면의 표현</span>
+        </div>
+      </div>
+      <div class="mv-yt-wrap">
+        <div class="mv-yt-placeholder" onclick="loadYT(this, 'vQv4W7KIQ_s')">
+          <div class="mv-yt-play"><i data-lucide="play" style="width:22px;height:22px;margin-left:3px;"></i></div>
+          <div class="mv-yt-label">쇤베르크 — 달에 홀린 피에로<br><span style="color:var(--muted);font-size:0.55rem;">클릭하여 유튜브 영상 재생</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 원시주의 -->
+    <div class="mv-card" data-color="gold">
+      <div class="mv-card-header">
+        <span class="mv-card-era">원시주의</span>
+        <span class="mv-card-num">03</span>
+      </div>
+      <div class="mv-card-body">
+        <div class="mv-card-title">원시주의</div>
+        <div class="mv-card-work">스트라빈스키 — 『봄의 제전』 (1913)</div>
+        <div class="mv-card-desc">
+          강렬하고 <strong style="color:var(--snow);">불규칙한 리듬</strong>과 연속되는 <strong style="color:var(--snow);">불협화음</strong>을 사용하여
+          원시적인 느낌을 표현한 작품입니다.
+          1913년 파리 초연 당시, 충격을 받은 청중들이 폭동을 일으킬 정도였습니다.
+          5박자, 7박자 등 예측 불가능한 박자 변화가 청중의 심리를 뒤흔들었고,
+          유럽인들이 외면하던 '야성'과 '원초적 에너지'를 음악으로 폭발시켰습니다.
+        </div>
+        <div class="mv-card-tags">
+          <span class="mv-tag">불규칙 리듬</span>
+          <span class="mv-tag">불협화음</span>
+          <span class="mv-tag">원시적 에너지</span>
+          <span class="mv-tag">박자 변화</span>
+        </div>
+      </div>
+      <div class="mv-yt-wrap">
+        <div class="mv-yt-placeholder" onclick="loadYT(this, 'EkwqPJZe8ms')">
+          <div class="mv-yt-play"><i data-lucide="play" style="width:22px;height:22px;margin-left:3px;"></i></div>
+          <div class="mv-yt-label">스트라빈스키 — 봄의 제전<br><span style="color:var(--muted);font-size:0.55rem;">클릭하여 유튜브 영상 재생</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우연 음악 -->
+    <div class="mv-card" data-color="violet">
+      <div class="mv-card-header">
+        <span class="mv-card-era">우연 음악</span>
+        <span class="mv-card-num">04</span>
+      </div>
+      <div class="mv-card-body">
+        <div class="mv-card-title">우연 음악</div>
+        <div class="mv-card-work">존 케이지 — 『4분 33초』 (1952)</div>
+        <div class="mv-card-desc">
+          연주자와 청중이 우연히 내는 <strong style="color:var(--snow);">비음악적인 소리가 음악이 되는</strong> 작품입니다.
+          피아니스트는 4분 33초 동안 아무것도 연주하지 않습니다.
+          이 시간 동안 관객석의 기침 소리, 바람 소리, 의자 삐걱거리는 소리가 그날의 음악이 됩니다.
+          케이지는 묻습니다. "우리 주변의 모든 소리는 음악이 될 수 없는가?"
+          음악의 정의 자체를 뒤집는 20세기의 가장 도발적인 작품입니다.
+        </div>
+        <div class="mv-card-tags">
+          <span class="mv-tag">우연성</span>
+          <span class="mv-tag">비음악적 소리</span>
+          <span class="mv-tag">침묵</span>
+          <span class="mv-tag">관객 참여</span>
+        </div>
+      </div>
+      <div class="mv-yt-wrap">
+        <div class="mv-yt-placeholder" onclick="loadYT(this, 'JTEFKFiXSx4')">
+          <div class="mv-yt-play"><i data-lucide="play" style="width:22px;height:22px;margin-left:3px;"></i></div>
+          <div class="mv-yt-label">존 케이지 — 4분 33초<br><span style="color:var(--muted);font-size:0.55rem;">클릭하여 유튜브 영상 재생</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 미니멀리즘 -->
+    <div class="mv-card" data-color="sage">
+      <div class="mv-card-header">
+        <span class="mv-card-era">미니멀리즘</span>
+        <span class="mv-card-num">05</span>
+      </div>
+      <div class="mv-card-body">
+        <div class="mv-card-title">미니멀리즘</div>
+        <div class="mv-card-work">스티브 라이히 — 『클래핑 뮤직』 / 필립 글래스 — 『아인슈타인 온 더 비치』</div>
+        <div class="mv-card-desc">
+          <strong style="color:var(--snow);">단순한 패턴의 반복과 점진적인 변화</strong>를 핵심으로 합니다.
+          스티브 라이히는 동일한 리듬 패턴을 조금씩 엇갈리게 반복하는 <strong style="color:var(--snow);">페이징(phasing)</strong> 기법을 개발했습니다.
+          필립 글래스는 단순한 화성 진행을 끝없이 반복하며 명상적이고 최면적인 효과를 만들어 냅니다.
+          복잡성을 철저히 배제하고, 단순함 속에서 깊이를 찾는 20세기 후반의 혁명입니다.
+        </div>
+        <div class="mv-card-tags">
+          <span class="mv-tag">단순한 반복</span>
+          <span class="mv-tag">페이징 기법</span>
+          <span class="mv-tag">점진적 변화</span>
+          <span class="mv-tag">명상적 효과</span>
+        </div>
+      </div>
+      <div class="mv-yt-wrap">
+        <div class="mv-yt-placeholder" onclick="loadYT(this, 'liYOCpMgRFs')">
+          <div class="mv-yt-play"><i data-lucide="play" style="width:22px;height:22px;margin-left:3px;"></i></div>
+          <div class="mv-yt-label">스티브 라이히 — 클래핑 뮤직<br><span style="color:var(--muted);font-size:0.55rem;">클릭하여 유튜브 영상 재생</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 전자·구체 음악 (full width) -->
+    <div class="mv-card" data-color="sky" style="grid-column: 1 / -1;">
+      <div class="mv-card-header">
+        <span class="mv-card-era">전자 및 구체 음악</span>
+        <span class="mv-card-num">06</span>
+      </div>
+      <div class="mv-card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+          <div>
+            <div class="mv-card-title">전자 음악 & 구체 음악</div>
+            <div class="mv-card-work">슈토크하우젠 — 『습작(Studie) II』 / 리게티 — 『아티큘레이션』</div>
+            <div class="mv-card-desc">
+              <strong style="color:var(--snow);">전자 음악(슈토크하우젠):</strong> 녹음된 소리가 아닌, 순수한 전자음을 이용하여 만든 음악입니다.
+              전자 발진기에서 생성된 사인파(sine wave)를 조합하여 음악을 만들었습니다.<br><br>
+              <strong style="color:var(--snow);">구체 음악(뮤지크 콩크레트):</strong> 실제 세계의 소리—기차 소리, 바람 소리, 사람 목소리—를
+              테이프에 녹음한 후 역재생, 속도 변환, 편집 등으로 변형하여 만드는 음악입니다.<br><br>
+              <strong style="color:var(--snow);">감상용 악보(리게티, 아티큘레이션):</strong> 전통 악보 대신 색깔과 도형으로 소리를 시각화한
+              그래픽 악보를 사용합니다. 음의 높낮이, 길이, 강도를 추상적 도형으로 표현합니다.
+            </div>
+            <div class="mv-card-tags">
+              <span class="mv-tag">전자음</span>
+              <span class="mv-tag">테이프 음악</span>
+              <span class="mv-tag">구체 음악</span>
+              <span class="mv-tag">그래픽 악보</span>
+              <span class="mv-tag">소리 변형</span>
+            </div>
+          </div>
+          <div>
+            <!-- Graphic score visualization -->
+            <div style="margin-bottom:0.6rem;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--sky);letter-spacing:0.15em;text-transform:uppercase;">
+              감상용 악보 시뮬레이션 (리게티 스타일)
+            </div>
+            <div class="score-canvas-wrap">
+              <canvas id="score-canvas"></canvas>
+            </div>
+            <p style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;line-height:1.6;">
+              위 그림은 리게티의 '아티큘레이션' 감상용 악보 스타일을 모방한 시각화입니다.
+              전통 음표 대신 색상과 도형으로 소리의 특성을 표현합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-top:1px solid var(--border);">
+        <div class="mv-yt-wrap" style="padding-bottom:28%;">
+          <div class="mv-yt-placeholder" onclick="loadYT(this, 'Vg1jyL3cr60')">
+            <div class="mv-yt-play"><i data-lucide="play" style="width:22px;height:22px;margin-left:3px;"></i></div>
+            <div class="mv-yt-label">슈토크하우젠 — Studie II<br><span style="color:var(--muted);font-size:0.55rem;">전자 음악</span></div>
+          </div>
+        </div>
+        <div class="mv-yt-wrap" style="padding-bottom:28%;">
+          <div class="mv-yt-placeholder" onclick="loadYT(this, '71sg2sRXGMs')">
+            <div class="mv-yt-play"><i data-lucide="play" style="width:22px;height:22px;margin-left:3px;"></i></div>
+            <div class="mv-yt-label">리게티 — 아티큘레이션<br><span style="color:var(--muted);font-size:0.55rem;">구체 음악 + 그래픽 악보</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ 03. 음악 기법 탐구 ════════ -->
+<section id="idioms">
+  <div class="page-section">
+    <div class="section-eyebrow">03 — 음악 기법 탐구</div>
+    <h2 class="section-title">새로운 음악의 문법</h2>
+    <p class="section-subtitle">
+      20세기 음악은 단순히 스타일의 변화가 아니라, 음악을 만드는 '규칙'과 '언어' 자체를 새로 썼습니다.
+      핵심 기법 두 가지를 직접 체험해 봅시다.
+    </p>
+
+    <div class="idiom-layout fade-up">
+
+      <!-- 12음 기법 -->
+      <div class="idiom-card">
+        <div class="idiom-card-icon"><i data-lucide="grid-2x2" style="width:20px;height:20px;"></i></div>
+        <div class="idiom-card-title">조성의 해체와 12음 기법</div>
+        <div class="idiom-card-body">
+          <p style="margin-bottom:1rem;">
+            <em>조성(Tonality)</em>이란 도-레-미처럼 특정 음을 중심으로 나머지 음들이 위계적으로 배치되는 체계입니다.
+            서양 음악 수백 년의 근간이었죠. 하지만 쇤베르크는 이를 완전히 해체했습니다.
+          </p>
+          <p style="margin-bottom:1rem;">
+            <strong>12음 기법(Dodecaphony)</strong>은 12개의 반음계 음을 <em>모두 동등하게</em> 취급하는 방법입니다.
+            작곡가는 먼저 12개의 음을 임의의 순서로 배열한 '음렬(tone row)'을 만들고,
+            이를 원형·역행·전위·역전위 등으로 변형하여 곡 전체를 구성합니다.
+            어떤 음도 특별히 강조되지 않아 중심이 없는, 완전한 <em>무조 음악</em>이 됩니다.
+          </p>
+          <div class="tone-row-wrap">
+            <div class="tone-row-label">음렬(Tone Row) — 아래 음을 클릭해 보세요</div>
+            <div class="tone-row" id="tone-row-display"></div>
+            <p style="font-size:0.72rem;color:var(--muted);margin-top:0.6rem;line-height:1.6;">
+              ↑ 이 12개의 음은 모두 동등한 자격을 가집니다. 클릭하면 강조됩니다.
+              실제 12음 기법에서는 한 음이 두 번 나오기 전에 나머지 11개의 음이 모두 등장해야 합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 프리페어드 피아노 -->
+      <div class="idiom-card">
+        <div class="idiom-card-icon"><i data-lucide="piano" style="width:20px;height:20px;"></i></div>
+        <div class="idiom-card-title">프리페어드 피아노 (Prepared Piano)</div>
+        <div class="idiom-card-body">
+          <p style="margin-bottom:1rem;">
+            존 케이지가 개발한 기법으로, 피아노의 현 사이에
+            <em>나사·볼트·고무조각·펠트천</em> 등의 이물질을 끼워 넣어
+            음색을 완전히 변형시킵니다.
+          </p>
+          <p style="margin-bottom:1rem;">
+            하나의 피아노가 <strong>타악기·현악기·전자악기</strong>의 소리를 동시에 낼 수 있게 됩니다.
+            건반 하나를 눌러도 나오는 소리는 기존 피아노와 전혀 다릅니다.
+            일상적인 재료로 악기를 변형함으로써, 케이지는 '준비되지 않은 소리'도
+            예술이 될 수 있음을 보여주었습니다.
+          </p>
+          <div class="tone-row-label" style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;">
+            프리페어드 피아노 시뮬레이션 — 건반을 클릭하세요
+          </div>
+          <div class="piano-visual" id="piano-keys"></div>
+          <p style="font-size:0.72rem;color:var(--muted);margin-top:0.8rem;line-height:1.6;">
+            ★ 표시가 있는 건반이 '준비된(prepared)' 건반입니다. 이물질이 끼워진 현에서 나오는 소리는 탁하고 타악기적입니다.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 04. 토론 ════════ -->
+<section id="discussion">
+  <div class="page-section">
+    <div class="section-eyebrow">04 — 토론 허브</div>
+    <h2 class="section-title">이런 소음도<br/>음악이 될 수 있을까?</h2>
+    <p class="section-subtitle">
+      케이지의 『4분 33초』처럼, 일상의 소음이 음악이 될 수 있을까요?
+      여러분의 생각을 나눠 보세요.
+    </p>
+
+    <div class="discussion-layout fade-up">
+      <!-- Feed -->
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;">
+          학생 의견 — <span id="opinion-count">3</span>개의 답변
+        </div>
+        <div class="discussion-feed" id="opinion-feed">
+          <div class="opinion-card">
+            <div class="opinion-meta">
+              <span class="opinion-name">김지수</span>
+              <span class="opinion-time">방금 전</span>
+            </div>
+            <div class="opinion-text">
+              케이지의 4분 33초를 처음 들었을 때(?) 황당했는데, 생각해보니 수업 중에 나는
+              에어컨 소리, 연필 쓰는 소리도 누군가에겐 음악이 될 수 있겠다 싶었어요.
+              결국 '의도'와 '맥락'이 소음을 음악으로 만드는 게 아닐까요?
+            </div>
+          </div>
+          <div class="opinion-card">
+            <div class="opinion-meta">
+              <span class="opinion-name">박민준</span>
+              <span class="opinion-time">5분 전</span>
+            </div>
+            <div class="opinion-text">
+              저는 반대 입장이에요. 음악은 최소한 인간의 의도적인 구성이 있어야 한다고 생각합니다.
+              그냥 침묵을 음악이라고 하면, 이 세상 모든 것이 음악이 되는 건데
+              그러면 '음악'이라는 단어 자체가 의미를 잃지 않나요?
+            </div>
+          </div>
+          <div class="opinion-card">
+            <div class="opinion-meta">
+              <span class="opinion-name">이하연</span>
+              <span class="opinion-time">12분 전</span>
+            </div>
+            <div class="opinion-text">
+              구체 음악 실험실을 해봤는데, 내 숨소리를 거꾸로 재생했더니 정말 음악처럼 들렸어요.
+              소음이냐 음악이냐는 결국 '어떻게 듣느냐'의 문제인 것 같아요.
+              케이지는 우리에게 '다르게 듣는 법'을 가르쳐준 거 아닐까요?
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="discussion-form-panel">
+        <div class="form-title">나의 의견 남기기</div>
+        <div class="form-prompts">
+          <div class="form-prompts-title">생각해볼 질문들</div>
+          <ul>
+            <li>음악이 되려면 반드시 '소리'가 있어야 할까?</li>
+            <li>작곡가의 의도가 없으면 음악이 아닐까?</li>
+            <li>일상의 소음과 음악의 차이는?</li>
+            <li>케이지의 작품에서 '연주자'는 누구인가?</li>
+          </ul>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="opinion-name">이름 (선택)</label>
+          <input class="form-input" id="opinion-name" type="text" placeholder="익명으로 남기려면 비워두세요">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="opinion-text">나의 생각</label>
+          <textarea class="form-textarea" id="opinion-text" placeholder="음악의 정의에 대해 자유롭게 써보세요..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="postOpinion()" style="width:100%;justify-content:center;">
+          <i data-lucide="send" style="width:14px;height:14px;"></i>
+          의견 올리기
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 05. 실험실 ════════ -->
+<section id="lab">
+  <div class="page-section">
+    <div class="section-eyebrow">05 — 인터랙티브 실험실</div>
+    <h2 class="section-title">나만의 구체 음악 만들기</h2>
+    <p class="section-subtitle">
+      피에르 셰페르와 슈토크하우젠이 했던 것처럼, 주변의 소리를 녹음하고 변형하여 나만의 구체 음악을 만들어 봅시다.
+    </p>
+
+    <div class="lab-wrapper fade-up">
+      <div class="lab-header">
+        <div class="lab-header-icon"><i data-lucide="flask-conical" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div class="lab-header-title">구체 음악(Musique Concrète) 실험실</div>
+          <div class="lab-header-sub">
+            마이크로 10초간 소리를 녹음한 후, 다양한 효과를 적용해 나만의 구체 음악을 만들어 보세요.
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-body">
+        <div class="lab-grid">
+
+          <!-- Left: Record -->
+          <div>
+            <div class="lab-panel">
+              <div class="lab-panel-title">
+                <i data-lucide="mic" style="width:13px;height:13px;"></i>
+                소리 녹음
+              </div>
+
+              <!-- Status -->
+              <div class="status-badge" id="lab-status">
+                <i data-lucide="circle" style="width:10px;height:10px;"></i>
+                <span id="lab-status-text">녹음 대기 중</span>
+              </div>
+
+              <!-- Countdown -->
+              <div id="countdown-area" style="display:none;text-align:center;margin-bottom:1rem;">
+                <div class="countdown-ring">
+                  <svg viewBox="0 0 76 76" width="76" height="76">
+                    <circle cx="38" cy="38" r="35" id="countdown-circle"/>
+                  </svg>
+                  <div class="countdown-num" id="countdown-num">10</div>
+                </div>
+                <p style="font-size:0.75rem;color:var(--soft);">주변의 소리를 내보세요!</p>
+              </div>
+
+              <!-- VU meter -->
+              <div class="vu-meter" id="vu-meter">
+                <div class="vu-bar" style="background:var(--teal);"></div>
+                <div class="vu-bar" style="background:var(--teal);"></div>
+                <div class="vu-bar" style="background:var(--teal);"></div>
+                <div class="vu-bar" style="background:var(--teal);"></div>
+                <div class="vu-bar" style="background:var(--teal);"></div>
+                <div class="vu-bar" style="background:var(--teal);"></div>
+                <div class="vu-bar" style="background:var(--teal);"></div>
+                <div class="vu-bar" style="background:var(--teal);"></div>
+                <div class="vu-bar" style="background:var(--teal);"></div>
+                <div class="vu-bar" style="background:var(--gold);"></div>
+                <div class="vu-bar" style="background:var(--gold);"></div>
+                <div class="vu-bar" style="background:var(--rose);"></div>
+              </div>
+
+              <!-- Waveform -->
+              <canvas id="waveform-canvas"></canvas>
+
+              <!-- Record button -->
+              <button class="lab-btn record-btn" id="record-btn" onclick="toggleRecord()">
+                <i data-lucide="mic" style="width:15px;height:15px;"></i>
+                <span id="record-btn-text">녹음 시작 (10초)</span>
+              </button>
+
+              <div style="margin-top:1rem;padding:1rem;background:var(--bg);border:1px solid var(--border);">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;">안내</div>
+                <p style="font-size:0.78rem;color:var(--soft);line-height:1.7;">
+                  처음 실행 시 마이크 접근 권한을 요청합니다. 브라우저에서 '허용'을 눌러주세요.
+                  녹음 버튼을 누른 후 10초간 주변 소리(책상 두드리기, 목소리, 숨소리 등)를 내보세요.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Effects -->
+          <div>
+            <div class="lab-panel">
+              <div class="lab-panel-title">
+                <i data-lucide="sliders" style="width:13px;height:13px;"></i>
+                효과 적용 및 재생
+              </div>
+
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.6rem;">변형 효과 선택</div>
+              <div class="effect-btns">
+                <button class="effect-btn" id="btn-reverse" onclick="selectEffect('reverse')" disabled>
+                  <i data-lucide="rotate-ccw" style="width:16px;height:16px;" class="effect-btn-icon"></i>
+                  거꾸로 재생
+                </button>
+                <button class="effect-btn" id="btn-speed" onclick="selectEffect('speed')" disabled>
+                  <i data-lucide="fast-forward" style="width:16px;height:16px;" class="effect-btn-icon"></i>
+                  2배속
+                </button>
+                <button class="effect-btn" id="btn-echo" onclick="selectEffect('echo')" disabled>
+                  <i data-lucide="activity" style="width:16px;height:16px;" class="effect-btn-icon"></i>
+                  에코 추가
+                </button>
+              </div>
+
+              <div class="effect-info" id="effect-info" style="display:none;">
+                <div class="effect-info-title" id="effect-info-title"></div>
+                <div class="effect-info-text" id="effect-info-text"></div>
+              </div>
+
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin:1.2rem 0 0.6rem;">재생 컨트롤</div>
+              <div class="play-btns">
+                <button class="lab-btn" id="btn-play-orig" onclick="playOriginal()" disabled>
+                  <i data-lucide="play" style="width:14px;height:14px;"></i>
+                  원본 재생
+                </button>
+                <button class="lab-btn" id="btn-play-effect" onclick="playWithEffect()" disabled
+                  style="border-color:var(--teal);color:var(--teal);">
+                  <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
+                  효과 적용 재생
+                </button>
+              </div>
+
+              <div class="principle-box">
+                <div class="principle-title">
+                  <i data-lucide="lightbulb" style="width:15px;height:15px;display:inline;vertical-align:middle;margin-right:6px;"></i>
+                  구체 음악의 원리
+                </div>
+                <div class="principle-text">
+                  피에르 셰페르(Pierre Schaeffer)는 1948년 파리 라디오 방송국에서
+                  기차 소리, 팽이 소리 등 실제 세계의 소리를 녹음하고 테이프 편집으로 변형하여
+                  '구체 음악(Musique Concrète)'을 창시했습니다.<br><br>
+                  여러분이 방금 한 것—소리를 녹음하고, 거꾸로 재생하거나 속도를 바꾸거나 에코를 추가하는 것—이
+                  바로 구체 음악의 핵심 기법입니다. 소음이 예술이 되는 순간입니다!
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="footer-logo">▲ 현대음악 박물관 — 20세기 서양음악의 혁명</div>
+  <div class="footer-note">고등학교 음악 감상 수업 | 교육용 자료</div>
+</footer>
+
+
+<!-- ════════ JAVASCRIPT ════════ -->
+<script>
+// Initialize Lucide icons
+lucide.createIcons();
+
+// ── Scroll reveal ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => revealObserver.observe(el));
+
+// ── YouTube loader ──
+function loadYT(placeholder, videoId) {
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+  iframe.frameBorder = '0';
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  iframe.allowFullscreen = true;
+  placeholder.parentElement.innerHTML = '';
+  placeholder.parentElement.appendChild(iframe);
+}
+
+// ── Graphic score canvas ──
+(function drawGraphicScore() {
+  const canvas = document.getElementById('score-canvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth * window.devicePixelRatio || 600;
+  canvas.height = 60 * window.devicePixelRatio || 60;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  const W = canvas.offsetWidth || 600;
+  const H = 60;
+  ctx.fillStyle = '#080810';
+  ctx.fillRect(0, 0, W, H);
+
+  const colors = ['#18c8a8','#e8a020','#9060e0','#4090d8','#e05070','#f5c050'];
+  const shapes = [
+    { x: 10,  y: 10, w: 60,  h: 8,  color: colors[0], type: 'rect' },
+    { x: 30,  y: 30, w: 20,  h: 20, color: colors[1], type: 'ellipse' },
+    { x: 80,  y: 5,  w: 40,  h: 12, color: colors[2], type: 'rect' },
+    { x: 130, y: 25, w: 80,  h: 6,  color: colors[0], type: 'rect' },
+    { x: 100, y: 38, w: 30,  h: 16, color: colors[3], type: 'ellipse' },
+    { x: 200, y: 8,  w: 55,  h: 10, color: colors[4], type: 'rect' },
+    { x: 180, y: 30, w: 25,  h: 18, color: colors[5], type: 'triangle' },
+    { x: 260, y: 15, w: 90,  h: 7,  color: colors[2], type: 'rect' },
+    { x: 290, y: 35, w: 40,  h: 14, color: colors[0], type: 'ellipse' },
+    { x: 360, y: 5,  w: 70,  h: 9,  color: colors[1], type: 'rect' },
+    { x: 355, y: 28, w: 30,  h: 22, color: colors[4], type: 'ellipse' },
+    { x: 440, y: 12, w: 50,  h: 8,  color: colors[3], type: 'rect' },
+    { x: 430, y: 36, w: 20,  h: 12, color: colors[5], type: 'rect' },
+    { x: 500, y: 8,  w: 80,  h: 6,  color: colors[0], type: 'rect' },
+    { x: 520, y: 30, w: 50,  h: 18, color: colors[2], type: 'ellipse' },
+  ];
+
+  shapes.forEach(s => {
+    ctx.globalAlpha = 0.75;
+    ctx.fillStyle = s.color;
+    if (s.type === 'rect') {
+      ctx.fillRect(s.x, s.y, s.w, s.h);
+    } else if (s.type === 'ellipse') {
+      ctx.beginPath();
+      ctx.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (s.type === 'triangle') {
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y + s.h);
+      ctx.lineTo(s.x + s.w / 2, s.y);
+      ctx.lineTo(s.x + s.w, s.y + s.h);
+      ctx.closePath();
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+})();
+
+// ── Tone Row ──
+(function buildToneRow() {
+  const notes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const row = [0, 11, 3, 4, 8, 7, 9, 6, 1, 5, 2, 10];
+  const container = document.getElementById('tone-row-display');
+  row.forEach((noteIdx, i) => {
+    const cell = document.createElement('div');
+    cell.className = 'tone-cell';
+    cell.textContent = notes[noteIdx];
+    cell.title = `${i + 1}번째 음`;
+    cell.addEventListener('click', () => {
+      cell.classList.toggle('active');
+    });
+    container.appendChild(cell);
+  });
+})();
+
+// ── Prepared Piano ──
+(function buildPiano() {
+  const container = document.getElementById('piano-keys');
+  // white keys: C D E F G A B C D E F G A B  (2 octaves simplified)
+  const whites = [
+    {note:'C4',midi:60,prep:false},
+    {note:'D4',midi:62,prep:true},
+    {note:'E4',midi:64,prep:false},
+    {note:'F4',midi:65,prep:true},
+    {note:'G4',midi:67,prep:false},
+    {note:'A4',midi:69,prep:true},
+    {note:'B4',midi:71,prep:false},
+    {note:'C5',midi:72,prep:false},
+    {note:'D5',midi:74,prep:true},
+    {note:'E5',midi:76,prep:false},
+  ];
+  const blacks = [
+    {note:'C#4',midi:61,pos:1,prep:false},
+    {note:'D#4',midi:63,pos:2,prep:false},
+    {note:'F#4',midi:66,pos:4,prep:false},
+    {note:'G#4',midi:68,pos:5,prep:false},
+    {note:'A#4',midi:70,pos:6,prep:false},
+    {note:'C#5',midi:73,pos:8,prep:false},
+    {note:'D#5',midi:75,pos:9,prep:false},
+  ];
+
+  // build white keys
+  whites.forEach((k, i) => {
+    const el = document.createElement('div');
+    el.className = 'p-key white' + (k.prep ? ' prepared' : '');
+    el.style.position = 'relative';
+    if (k.prep) {
+      const badge = document.createElement('div');
+      badge.className = 'prep-badge';
+      badge.textContent = '★';
+      el.appendChild(badge);
+    }
+    el.title = k.note + (k.prep ? ' (준비됨)' : '');
+    el.addEventListener('mousedown', () => playPianoNote(k.midi, k.prep));
+    container.appendChild(el);
+  });
+
+  // build black keys (absolute positioning)
+  container.style.position = 'relative';
+  const keyW = 100 / whites.length;
+  blacks.forEach(k => {
+    const el = document.createElement('div');
+    el.className = 'p-key black';
+    el.style.position = 'absolute';
+    el.style.left = `calc(${k.pos * keyW}% - 1.5%)`;
+    el.style.top = '0';
+    el.style.width = `${keyW * 0.65}%`;
+    el.title = k.note;
+    el.addEventListener('mousedown', () => playPianoNote(k.midi, k.prep));
+    container.appendChild(el);
+  });
+})();
+
+// Piano tone generator
+let pianoAudioCtx = null;
+function playPianoNote(midi, prepared) {
+  if (!pianoAudioCtx) pianoAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const freq = 440 * Math.pow(2, (midi - 69) / 12);
+  const osc = pianoAudioCtx.createOscillator();
+  const gain = pianoAudioCtx.createGain();
+  osc.type = prepared ? 'sawtooth' : 'triangle';
+  osc.frequency.value = freq;
+  if (prepared) {
+    const distortion = pianoAudioCtx.createWaveShaper();
+    const curve = new Float32Array(256);
+    for (let i = 0; i < 256; i++) {
+      const x = (i * 2) / 256 - 1;
+      curve[i] = (Math.PI + 200) * x / (Math.PI + 200 * Math.abs(x));
+    }
+    distortion.curve = curve;
+    osc.connect(distortion);
+    distortion.connect(gain);
+  } else {
+    osc.connect(gain);
+  }
+  gain.connect(pianoAudioCtx.destination);
+  gain.gain.setValueAtTime(0.4, pianoAudioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, pianoAudioCtx.currentTime + (prepared ? 0.5 : 1.2));
+  osc.start();
+  osc.stop(pianoAudioCtx.currentTime + (prepared ? 0.5 : 1.2));
+}
+
+// ── Discussion ──
+let opinionCount = 3;
+function postOpinion() {
+  const nameEl = document.getElementById('opinion-name');
+  const textEl = document.getElementById('opinion-text');
+  const name = nameEl.value.trim() || '익명';
+  const text = textEl.value.trim();
+  if (!text) { alert('의견을 입력해 주세요.'); return; }
+
+  opinionCount++;
+  document.getElementById('opinion-count').textContent = opinionCount;
+
+  const card = document.createElement('div');
+  card.className = 'opinion-card';
+  card.style.opacity = '0'; card.style.transform = 'translateY(12px)';
+  card.style.transition = 'all 0.4s ease';
+  card.innerHTML = `
+    <div class="opinion-meta">
+      <span class="opinion-name">${escapeHtml(name)}</span>
+      <span class="opinion-time">방금 전</span>
+    </div>
+    <div class="opinion-text">${escapeHtml(text)}</div>
+  `;
+
+  const feed = document.getElementById('opinion-feed');
+  feed.insertBefore(card, feed.firstChild);
+  requestAnimationFrame(() => {
+    card.style.opacity = '1'; card.style.transform = 'translateY(0)';
+  });
+
+  nameEl.value = ''; textEl.value = '';
+}
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ════════ LAB: Web Audio Recording ════════
+let audioCtx = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+let originalBuffer = null;
+let isRecording = false;
+let analyserNode = null;
+let vuAnimId = null;
+let selectedEffect = null;
+let countdownInterval = null;
+let countdownSeconds = 10;
+
+function getAudioCtx() {
+  if (!audioCtx || audioCtx.state === 'closed') {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return audioCtx;
+}
+
+function setStatus(text, type) {
+  const badge = document.getElementById('lab-status');
+  const textEl = document.getElementById('lab-status-text');
+  badge.className = 'status-badge ' + (type || '');
+  textEl.textContent = text;
+  // update icon
+  const icons = { recording: 'circle', ready: 'check-circle', playing: 'volume-2', '': 'circle' };
+  badge.innerHTML = `<span class="pulse-dot" style="${type === 'recording' ? '' : 'animation:none;'}"></span><span id="lab-status-text">${text}</span>`;
+}
+
+async function toggleRecord() {
+  if (isRecording) { stopRecording(); return; }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    startRecording(stream);
+  } catch (err) {
+    alert('마이크 접근 권한이 필요합니다. 브라우저 설정에서 허용해 주세요.\n\n오류: ' + err.message);
+  }
+}
+
+function startRecording(stream) {
+  isRecording = true;
+  recordedChunks = [];
+
+  const ctx = getAudioCtx();
+  const source = ctx.createMediaStreamSource(stream);
+  analyserNode = ctx.createAnalyser();
+  analyserNode.fftSize = 256;
+  source.connect(analyserNode);
+  animateVU();
+  drawWaveform(analyserNode, ctx);
+
+  mediaRecorder = new MediaRecorder(stream);
+  mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+  mediaRecorder.onstop = () => processRecording(stream);
+  mediaRecorder.start();
+
+  setStatus('녹음 중... (10초)', 'recording');
+  document.getElementById('record-btn').classList.add('active');
+  document.getElementById('record-btn-text').textContent = '■ 녹음 중지';
+  document.getElementById('countdown-area').style.display = 'block';
+
+  // countdown
+  countdownSeconds = 10;
+  document.getElementById('countdown-num').textContent = 10;
+  const circle = document.getElementById('countdown-circle');
+  circle.style.strokeDashoffset = '0';
+  const totalDash = 220;
+
+  countdownInterval = setInterval(() => {
+    countdownSeconds--;
+    document.getElementById('countdown-num').textContent = countdownSeconds;
+    const offset = totalDash * (1 - countdownSeconds / 10);
+    circle.style.strokeDashoffset = offset;
+    if (countdownSeconds <= 0) {
+      clearInterval(countdownInterval);
+      stopRecording();
+    }
+  }, 1000);
+}
+
+function stopRecording() {
+  if (!isRecording) return;
+  isRecording = false;
+  clearInterval(countdownInterval);
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  cancelAnimationFrame(vuAnimId);
+  document.getElementById('countdown-area').style.display = 'none';
+  document.getElementById('record-btn').classList.remove('active');
+  document.getElementById('record-btn-text').textContent = '녹음 시작 (10초)';
+  setStatus('처리 중...', '');
+}
+
+async function processRecording(stream) {
+  stream.getTracks().forEach(t => t.stop());
+  const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+  const arrayBuffer = await blob.arrayBuffer();
+  try {
+    const ctx = getAudioCtx();
+    originalBuffer = await ctx.decodeAudioData(arrayBuffer);
+    setStatus('녹음 완료! 효과를 선택하세요.', 'ready');
+    enableEffectButtons(true);
+    drawStaticWaveform(originalBuffer);
+  } catch (e) {
+    setStatus('오류: 다시 시도해 주세요.', '');
+    console.error(e);
+  }
+}
+
+function enableEffectButtons(enable) {
+  ['btn-reverse','btn-speed','btn-echo','btn-play-orig','btn-play-effect'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = !enable;
+  });
+}
+
+// ── Waveform drawing ──
+function drawWaveform(analyser, ctx) {
+  const canvas = document.getElementById('waveform-canvas');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = 72;
+  const canvasCtx = canvas.getContext('2d');
+  const bufferLength = analyser.fftSize;
+  const dataArray = new Uint8Array(bufferLength);
+
+  function draw() {
+    if (!isRecording) return;
+    vuAnimId = requestAnimationFrame(draw);
+    analyser.getByteTimeDomainData(dataArray);
+    canvasCtx.fillStyle = '#080810';
+    canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
+    canvasCtx.lineWidth = 1.5;
+    canvasCtx.strokeStyle = '#18c8a8';
+    canvasCtx.beginPath();
+    const sliceWidth = canvas.width / bufferLength;
+    let x = 0;
+    for (let i = 0; i < bufferLength; i++) {
+      const v = dataArray[i] / 128.0;
+      const y = v * canvas.height / 2;
+      i === 0 ? canvasCtx.moveTo(x, y) : canvasCtx.lineTo(x, y);
+      x += sliceWidth;
+    }
+    canvasCtx.stroke();
+  }
+  draw();
+}
+
+function drawStaticWaveform(audioBuffer) {
+  const canvas = document.getElementById('waveform-canvas');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = 72;
+  const ctx = canvas.getContext('2d');
+  const data = audioBuffer.getChannelData(0);
+  const step = Math.ceil(data.length / canvas.width);
+  const amp = canvas.height / 2;
+  ctx.fillStyle = '#080810';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#18c8a8';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 0; i < canvas.width; i++) {
+    let min = 1, max = -1;
+    for (let j = 0; j < step; j++) {
+      const d = data[i * step + j] || 0;
+      if (d < min) min = d;
+      if (d > max) max = d;
+    }
+    ctx.moveTo(i, amp + min * amp);
+    ctx.lineTo(i, amp + max * amp);
+  }
+  ctx.stroke();
+}
+
+// ── VU Meter ──
+function animateVU() {
+  if (!analyserNode) return;
+  const bars = document.querySelectorAll('#vu-meter .vu-bar');
+  const dataArray = new Uint8Array(analyserNode.frequencyBinCount);
+  function update() {
+    analyserNode.getByteFrequencyData(dataArray);
+    const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
+    bars.forEach((bar, i) => {
+      const target = Math.min(100, (avg / 128) * 100 * (1 + Math.sin(i * 0.7) * 0.3));
+      bar.style.height = target + '%';
+    });
+    if (isRecording) vuAnimId = requestAnimationFrame(update);
+    else bars.forEach(b => b.style.height = '2px');
+  }
+  update();
+}
+
+// ── Effect selection ──
+const effectDescriptions = {
+  reverse: {
+    title: '거꾸로 재생 (Reverse)',
+    text: '녹음된 소리를 시간 역순으로 재생합니다. 피에르 셰페르는 테이프를 거꾸로 감아 이 효과를 냈습니다. 자연스러운 소리가 완전히 낯선 소리로 변환됩니다. 원래 어떤 소리였는지 알아챌 수 없을 때 구체 음악이 탄생합니다!'
+  },
+  speed: {
+    title: '2배속 재생 (Double Speed)',
+    text: '재생 속도를 2배로 높여 피치(음정)도 함께 높아집니다. 테이프를 빠르게 감으면 소리가 높아지는 원리와 같습니다. 인간의 목소리가 전혀 다른 음색으로 변하는 것을 경험할 수 있습니다.'
+  },
+  echo: {
+    title: '에코 추가 (Echo)',
+    text: '소리에 반향(에코)을 추가합니다. 슈토크하우젠은 전자 지연 장치로 이 효과를 냈습니다. 같은 소리가 시간차를 두고 반복되면서 마치 넓은 공간에 있는 것 같은 느낌을 줍니다. 공간감이 음악의 요소가 됩니다!'
+  }
+};
+
+function selectEffect(type) {
+  selectedEffect = type;
+  ['btn-reverse','btn-speed','btn-echo'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  document.getElementById('btn-' + type).classList.add('active');
+
+  const info = effectDescriptions[type];
+  document.getElementById('effect-info').style.display = 'block';
+  document.getElementById('effect-info-title').textContent = info.title;
+  document.getElementById('effect-info-text').textContent = info.text;
+  document.getElementById('btn-play-effect').disabled = false;
+}
+
+// ── Playback ──
+function playOriginal() {
+  if (!originalBuffer) return;
+  playBuffer(originalBuffer);
+  setStatus('원본 재생 중...', 'playing');
+}
+
+function playWithEffect() {
+  if (!originalBuffer || !selectedEffect) {
+    alert('효과를 먼저 선택해 주세요!');
+    return;
+  }
+  const ctx = getAudioCtx();
+  let processedBuffer;
+
+  if (selectedEffect === 'reverse') {
+    processedBuffer = reverseBuffer(originalBuffer, ctx);
+    setStatus('거꾸로 재생 중...', 'playing');
+  } else if (selectedEffect === 'speed') {
+    processedBuffer = speedUpBuffer(originalBuffer, ctx, 2);
+    setStatus('2배속 재생 중...', 'playing');
+  } else if (selectedEffect === 'echo') {
+    playWithEcho(originalBuffer, ctx);
+    setStatus('에코 재생 중...', 'playing');
+    return;
+  }
+
+  if (processedBuffer) {
+    drawStaticWaveform(processedBuffer);
+    playBuffer(processedBuffer);
+  }
+}
+
+function playBuffer(buffer) {
+  const ctx = getAudioCtx();
+  if (ctx.state === 'suspended') ctx.resume();
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.connect(ctx.destination);
+  source.start();
+  source.onended = () => setStatus('재생 완료. 다시 시도해 보세요!', 'ready');
+}
+
+function reverseBuffer(buffer, ctx) {
+  const reversed = ctx.createBuffer(
+    buffer.numberOfChannels, buffer.length, buffer.sampleRate
+  );
+  for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+    const orig = buffer.getChannelData(ch);
+    const rev = reversed.getChannelData(ch);
+    for (let i = 0; i < orig.length; i++) {
+      rev[i] = orig[orig.length - 1 - i];
+    }
+  }
+  return reversed;
+}
+
+function speedUpBuffer(buffer, ctx, factor) {
+  const newLength = Math.floor(buffer.length / factor);
+  const sped = ctx.createBuffer(
+    buffer.numberOfChannels, newLength, buffer.sampleRate
+  );
+  for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+    const orig = buffer.getChannelData(ch);
+    const fast = sped.getChannelData(ch);
+    for (let i = 0; i < newLength; i++) {
+      fast[i] = orig[Math.floor(i * factor)];
+    }
+  }
+  return sped;
+}
+
+function playWithEcho(buffer, ctx) {
+  if (ctx.state === 'suspended') ctx.resume();
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  const delayNode = ctx.createDelay(3);
+  delayNode.delayTime.value = 0.25;
+  const feedbackGain = ctx.createGain();
+  feedbackGain.gain.value = 0.45;
+  const wetGain = ctx.createGain();
+  wetGain.gain.value = 0.6;
+
+  source.connect(ctx.destination);
+  source.connect(delayNode);
+  delayNode.connect(feedbackGain);
+  feedbackGain.connect(delayNode);
+  delayNode.connect(wetGain);
+  wetGain.connect(ctx.destination);
+  source.start();
+  source.onended = () => setStatus('재생 완료. 다시 시도해 보세요!', 'ready');
+}
+
+// ── Re-init icons after dynamic content ──
+lucide.createIcons();
+</script>
+</body>
+</html>
